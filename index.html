@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Custom 3D Studio — Katalog 3D Interaktif</title>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <style>
+    :root { --bg:#0b1020; --card:#131a2f; --line:#233052; --txt:#e8eefc; --muted:#95a3c4; --acc:#38bdf8; --gold:#f59e0b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--txt); }
+    header { padding:28px 16px; text-align:center; border-bottom:1px solid var(--line); background:linear-gradient(180deg,#111936,#0b1020); }
+    header h1 { margin:0 0 8px; font-size:1.7rem; }
+    header p { margin:0 auto 16px; max-width:640px; color:var(--muted); font-size:.95rem; }
+    .cta-row { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+    .cta { display:inline-block; padding:10px 18px; border-radius:999px; background:var(--acc); color:#051324; text-decoration:none; font-weight:700; font-size:.92rem; }
+    .cta.gold { background:var(--gold); color:#1a1203; }
+    main { max-width:1120px; margin:20px auto; padding:0 16px 40px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:16px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+    model-viewer { width:100%; height:240px; background:#0d1428; }
+    .body { padding:14px; display:flex; flex-direction:column; gap:8px; flex:1; }
+    .body h3 { margin:0; font-size:1.02rem; }
+    .body p { margin:0; color:var(--muted); font-size:.86rem; line-height:1.4; flex:1; }
+    .actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:6px; }
+    .btn { flex:1; text-align:center; padding:8px 10px; border-radius:8px; font-size:.84rem; font-weight:600; text-decoration:none; border:1px solid var(--line); color:var(--txt); }
+    .btn.primary { background:var(--gold); border-color:var(--gold); color:#1a1203; }
+    .empty { text-align:center; padding:48px 16px; color:var(--muted); border:1px dashed var(--line); border-radius:14px; }
+    footer { text-align:center; padding:18px; color:var(--muted); font-size:.82rem; border-top:1px solid var(--line); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Custom 3D Studio</h1>
+    <p>Putar &amp; periksa model 3D langsung dari HP kamu. Butuh ukuran custom, peta 3D pulau/kota, atau paket branding UMKM? Pesan otomatis lewat Telegram — preview 4 sudut gratis!</p>
+    <div class="cta-row">
+      <a class="cta" href="https://t.me/custom3dstudio_bot" target="_blank" rel="noopener">🛒 Order Custom di Telegram</a>
+      <a class="cta gold" href="./b2b.html">💼 Paket B2B &amp; UMKM</a>
+    </div>
+  </header>
+  <main>
+    <div id="grid" class="grid"></div>
+  </main>
+  <footer>&copy; Custom 3D Studio • File produksi (.STL, .3MF, .STEP, .GLB, .SVG) via @custom3dstudio_bot</footer>
+  <script>
+    fetch("./catalog.json?v=" + Date.now())
+      .then(r => r.json())
+      .then(items => {
+        const grid = document.getElementById("grid");
+        if (!items.length) {
+          grid.innerHTML = '<div class="empty" style="grid-column:1/-1">Katalog sedang disiapkan. Gunakan <b>/konten</b> di bot untuk menerbitkan model pertama, atau cek <a href="./b2b.html" style="color:#f59e0b"><b>Paket B2B &amp; UMKM</b></a>!</div>';
+          return;
+        }
+        grid.innerHTML = items.map(it => `
+          <article class="card">
+            <model-viewer src="${it.glb}" poster="${it.png}" alt="${it.title}" auto-rotate camera-controls shadow-intensity="1" loading="lazy"></model-viewer>
+            <div class="body">
+              <h3>${it.title}</h3>
+              <p>${it.blurb || ""}</p>
+              <div class="actions">
+                <a class="btn primary" href="https://t.me/custom3dstudio_bot" target="_blank" rel="noopener">Order Custom</a>
+                ${it.releaseUrl ? `<a class="btn" href="${it.releaseUrl}" target="_blank" rel="noopener">Preview &amp; SVG</a>` : ""}
+              </div>
+            </div>
+          </article>
+        `).join("");
+      })
+      .catch(() => {
+        document.getElementById("grid").innerHTML = '<div class="empty">Gagal memuat catalog.json</div>';
+      });
+  </script>
+</body>
+</html>
