@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "slug": "dna-helix",
+    "title": "Model Edukasi DNA Double Helix",
+    "blurb": "16 pasangan basa berwarna (A-T / G-C), dua untai backbone kontinu & dudukan display kokoh.",
+    "glb": "./models/dna-helix.glb",
+    "png": "./models/dna-helix.png",
+    "releaseUrl": "https://github.com/sututf/custom3d-catalog/releases/tag/catalog-20270101-dna-helix-a711i",
+    "updatedAt": "2027-01-01T00:55:34.347Z"
+  }
+]
