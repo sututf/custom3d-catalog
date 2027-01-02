@@ -1,5 +1,14 @@
 [
   {
+    "slug": "casing-esp32",
+    "title": "Casing Elektronik Parametrik + Tutup Pas",
+    "blurb": "Ukuran 85×58×28 mm, dinding 2.5 mm, 4 bos heat-set M3, slot ventilasi & tutup counterbore dengan clearance 0.3 mm.",
+    "glb": "./models/casing-esp32.glb",
+    "png": "./models/casing-esp32.png",
+    "releaseUrl": "https://github.com/sututf/custom3d-catalog/releases/tag/catalog-20270102-casing-esp32-t59hr",
+    "updatedAt": "2027-01-02T02:33:50.952Z"
+  },
+  {
     "slug": "dna-helix",
     "title": "Model Edukasi DNA Double Helix",
     "blurb": "16 pasangan basa berwarna (A-T / G-C), dua untai backbone kontinu & dudukan display kokoh.",
